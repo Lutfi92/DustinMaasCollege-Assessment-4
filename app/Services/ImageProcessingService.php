@@ -42,17 +42,20 @@ class ImageProcessingService
         $filename = $userId . '/' . $uuid . '.' . $extension;
 
         // Process the image
-        $image = Image::make($file);
+        $manager = new ImageManager(new Driver());
+        $image = $manager->read($file);
 
         // Resize if needed (maintains aspect ratio)
-        $image->resize($this->maxWidth, null, function ($constraint) {
-            $constraint->aspectRatio();
-            $constraint->upsize();
-        });
-
+        if ($image->width() > $this->maxWidth) {
+            $image->scaleDown(width: $this->maxWidth);
+        }
 
         // Encode the image (automatically strips EXIF data for privacy)
-        $encodedImage = $image->encode($extension);
+        if ($extension === 'png') {
+            $encodedImage = $image->toPng();
+        } elseif ($extension === 'jpg') {
+            $encodedImage = $image->toJpeg(); // Quality can be added as an argument
+        }
 
         // SECURITY: Store in private disk (not accessible via URL)
         Storage::disk($this->disk)->put($filename, $encodedImage);
