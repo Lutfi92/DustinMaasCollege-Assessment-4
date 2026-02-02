@@ -115,6 +115,7 @@ class UploadController extends Controller
         try {
             // Delete the file from storage
             $this->imageProcessingService->delete($upload->file_path);
+
             // delete the database record (audit trail)
             $upload->delete();
 

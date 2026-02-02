@@ -1,14 +1,16 @@
-# Prompt Log – AI-Assisted Development
+# Prompt Log – AI-ondersteunde Ontwikkeling
 
-This document contains all prompts used during the assignment, including goals, outcomes, and reflections.
+Dit document bevat alle prompts die tijdens de opdracht zijn gebruikt, inclusief doelen, resultaten en reflecties.
 
 ---
 
-## Prompt 1 – Initial Feature Generation
+## Prompt 1 – Initiële Feature Generatie
 
-**AI Tool:** Claude  
-**Goal:** Generate a basic file upload feature with image processing using Laravel 12, following MVC and best practices.
-**Prompt Used:** Generate a simple file upload feature with image processing.
+**AI Tool:** Claude
+
+**Doel:** Een basisfunctie genereren voor het uploaden van bestanden met beeldverwerking in Laravel 12, volgens het MVC-patroon en best practices.
+
+**Gebruikte Prompt:** Generate a simple file upload feature with image processing.
 Requirements:
 
 - Laravel 12
@@ -21,31 +23,45 @@ Requirements:
 - Save file path, original name, and size in database according to user id
 - Use a service class for image processing
 - Simple Tailwind CSS upload form
-  **Result:** The AI generated a functional upload system including controller, form request, service class, migration, model, and Blade view in addition to install the important packages like intervention/image for edit and process images.
-  **Reflection:** The initial output was functional but lacked strict authorization policy.
+
+**Resultaat:** De AI genereerde een functioneel uploadsysteem inclusief controller, form request, service class, migratie, model en Blade view. Daarnaast werden de benodigde packages geïnstalleerd, zoals intervention/image, voor het bewerken en verwerken van afbeeldingen.
+
+**Reflectie:** De initiële output was functioneel, maar miste een strikte autorisatie-policy.
+
+---
 
 ## Prompt 2 – Laravel Security Review
 
-**AI Tool:** Claude  
-**Goal:**  
-enhance secutiry model and access control and protect files from unauthorized access.
-**Prompt Used:** My application currently allows authenticated users to upload images and view them using public storage paths. I want to significantly enhance the security model and access control.
+**AI Tool:** Claude
+
+**Doel:** Het verbeteren van het security model en de toegangscontrole, en het beschermen van bestanden tegen ongeautoriseerde toegang.
+
+**Gebruikte Prompt:** My application currently allows authenticated users to upload images and view them using public storage paths. I want to significantly enhance the security model and access control.
 Design and Explain a secure solution that:
 
 - Ensures that only the user who uploaded an image can access, view, or delete it
 - Prevents direct public access to uploaded files (no public URLs)
 - Stores uploaded files in a private, non-public directory
 - Uses Laravel best practices (policies, authorization, storage disks, controllers)
-- Protects against common vulnerabilities
-  **Result:** AI provides high level of security by providing UUID-based routes, Laravel policies on every action,  
-   , Private Storage, MIME Validation, Path validation checks.
-  **Reflection:** Security-related prompts were especially effective when they were specific. File uploads are a common risk area where AI output must be treated cautiously.
+- Protects against common vulnerabilities such as:
+- IDOR (Insecure Direct Object References)
+- Unauthorized file access
+- MIME type spoofing
+- Path traversal
+
+**Resultaat:** De AI stelde een hoog beveiligingsniveau voor door het gebruik van UUID-gebaseerde routes, Laravel policies voor elke actie, Private storage, MIME-validatie en Path validation checks.
+
+**Reflectie:** Security-gerelateerde prompts waren vooral effectief wanneer ze specifiek waren. Bestandsuploads zijn een veelvoorkomend risicogebied waarbij AI-output altijd kritisch beoordeeld moet worden.
+
+---
 
 ## Prompt 3 – Laravel Best Practices Review
 
-**AI Tool:** Claude  
- **Goal:** Check whether the generated Laravel code follows common best practices and highlight areas for improvement.
-**Prompt Used:** review the generated Laravel code and check if it follows common Laravel best practices.
+**AI Tool:** Claude
+
+**Doel:** Controleren of de gegenereerde Laravel-code voldoet aan gangbare best practices en het aanwijzen van verbeterpunten.
+
+**Gebruikte Prompt:** review the generated Laravel code and check if it follows common Laravel best practices.
 Focus on:
 
 - Code structure and readability
@@ -55,37 +71,41 @@ Focus on:
 
 List any potential issues or improvements you notice and briefly explain why they matter
 
-**Result:** DI used AI to enhance the previously generated Laravel code, mainly focusing on performance, data integrity, and code quality.
-High-priority improvements focused on performance and reliability, such as adding caching for file responses, wrapping file uploads in database transactions.
-Medium-priority improvements improved maintainability by reducing code duplication, moving hardcoded values to configuration files, and simplifying storage checks.
-Low-priority improvements focused on readability and structure, including cleaner authorization handling, improved error handling, and small model-level enhancements.
-After refactoring, the upload listing page became significantly faster and the overall codebase more structured and maintainable, while all existing security measures remained intact.
-**Reflection:** This phase demonstrated how much impact well-structured prompts can have on the quality of AI-generated code. By refining the prompt and clearly defining the goals, the AI was able to improve performance, structure, and maintainability without manual code changes.
-The process showed that AI can effectively handle optimization and refactoring tasks when given sufficient context and clear instructions. At the same time, reviewing the generated output remains important to understand the changes made and to ensure they align with Laravel best practices.
-Overall, this phase reinforced that prompt quality directly influences AI output, and that AI can be a powerful tool for improving existing code when used in a controlled and well-defined way.
+**Resultaat:** De AI verbeterde de eerder gegenereerde Laravel-code met de focus op performance, data integriteit en code kwaliteit.
+Hoog Prioritaire verbeteringen richtten zich op performance en betrouwbaarheid, zoals het toevoegen van caching voor file-responses en het wrappen van uploads in database-transacties.
+Medium Prioritaire verbeteringen verhoogden de onderhoudbaarheid door code-duplicatie te verminderen, hard-coded waarden te verplaatsen naar configuratiebestanden en storage-checks te vereenvoudigen.
+Laag Prioritaire verbeteringen richtten zich op leesbaarheid en structuur, zoals duidelijkere autorisatie-afhandeling, betere foutafhandeling en kleine model-verbeteringen.
+Na refactoring werd de upload-overzichtspagina aanzienlijk sneller en werd de codebase overzichtelijker en beter onderhoudbaar, terwijl alle bestaande beveiligingsmaatregelen intact bleven.
 
-## Prompt 4 – Enhance UI
+**Reflectie:** Deze fase liet zien hoeveel impact goed gestructureerde prompts kunnen hebben op de kwaliteit van AI-gegenereerde code. Door het verfijnen van de prompt en het duidelijk definiëren van de doelen, kon de AI performance, structuur en onderhoudbaarheid verbeteren zonder handmatige code wijzigingen. Tegelijkertijd blijft het belangrijk om de gegenereerde output te reviewen om de wijzigingen te begrijpen en te controleren of ze aansluiten bij Laravel best practices. Over het geheel genomen bevestigde deze fase dat de kwaliteit van prompts direct invloed heeft op AI-output en dat AI een krachtig hulpmiddel kan zijn voor optimalisatie en refactoring wanneer het gecontroleerd en doelgericht wordt ingezet.
 
-**AI Tool:** Claude  
- **Goal:** Improve navigation consistency and user experience by integrating the uploads page into the main layout and enhancing the image upload interface.
-**Prompt Used:**
+---
+
+## Prompt 4 – UI Verbeteren
+
+**AI Tool:** Claude
+
+**Doel:** Het verbeteren van navigatie-consistentie en gebruikerservaring door de upload-pagina te integreren in de hoofd layout en de image-upload interface te verbeteren.
+
+**Gebruikte Prompt:**
 
 - Add a new Uploads link to the navigation section in resources/views/layouts/app.blade.php, The link should point to the route named "uploads.index".
 - Update resources/views/uploads/index.blade.php to extend and use the same layouts.app layout.
 - Improve the image upload user interface by adding a simple upload progress bar using JavaScript.
 
-**Result:** The AI updated the main layout to include a navigation link to the uploads page and refactored the uploads view to use the shared layout for consistent styling.
-The image upload form was enhanced with a progress bar, providing better feedback to users during file uploads.
-These changes improved usability while keeping the implementation simple and aligned with Laravel best practices.
-**Reflection:** This step showed how clear and well-scoped prompts help the AI produce useful and maintainable UI improvements.
-By focusing on reuse of existing layouts and simple enhancements, the AI-generated changes improved consistency and user experience without adding unnecessary complexity.
-It also demonstrated the importance of keeping UI logic clean and aligned with the existing project structure.
+**Resultaat:** De AI paste de hoofd layout aan door een navigatie link naar de uploads-pagina toe te voegen en refactorde de uploads-view zodat deze de gedeelde layout gebruikte voor consistente styling. Het uploadformulier werd uitgebreid met een voortgangsbalk, wat gebruikers betere feedback geeft tijdens het uploaden van bestanden. Deze wijzigingen verbeterden de gebruiksvriendelijkheid zonder onnodige complexiteit toe te voegen.
 
-## Prompt 5 – Create tests
+**Reflectie:** Deze stap liet zien hoe duidelijke en goed afgebakende prompts de AI helpen om nuttige en onderhoudbare UI-verbeteringen te genereren. Door te focussen op hergebruik van bestaande layouts en eenvoudige verbeteringen, werd de consistentie en gebruikerservaring verbeterd zonder het project onnodig complex te maken. Het toonde ook aan hoe belangrijk het is om de UI-logica overzichtelijk te houden en af te stemmen op de bestaande projectstructuur.
 
-**AI Tool:** Claude  
- **Goal:** Improve navigation consistency and user experience by integrating the uploads page into the main layout and enhancing the image upload interface.
-**Prompt Used:**
+---
+
+## Prompt 5 – Tests Aanmaken
+
+**AI Tool:** Claude
+
+**Doel:** Geautomatiseerde tests creëren voor de image-upload functionaliteit om betrouwbaarheid en correct gedrag te waarborgen.
+
+**Gebruikte Prompt:**
 Create automated tests for the image upload functionality covers:
 
 - Successful image upload
@@ -95,9 +115,6 @@ Create automated tests for the image upload functionality covers:
 - Correct error responses on failure
   Briefly explain what each test verifies
 
-**Result:** The AI generated tests that verify successful uploads, handle common failure cases, and confirm correct database behavior.
-These tests help ensure the upload feature is reliable and behaves as expected under different conditions.
-**Reflection:** This step showed how AI can be effectively used to generate meaningful tests when given clear requirements.
-Automated testing improves confidence in the code and makes future changes safer.
-Clear prompts helped the AI focus on real-world scenarios instead of only happy-path behavior.
-During testing, some errors appeared because the AI suggested using the intervention/image package without clearly matching the package version. The generated code used an older API while the installed package was a newer version. This highlighted that AI may struggle with very recent package changes, making it important to verify versions and review official documentation.
+**Resultaat:** De AI genereerde tests die succesvolle uploads verifiëren, veelvoorkomende foutscenario’s afhandelen en correct databasegedrag bevestigen. Deze tests zorgen ervoor dat de uploadfunctie betrouwbaar blijft en zich correct gedraagt onder verschillende omstandigheden.
+
+**Reflectie:** Deze stap toonde aan dat AI effectief kan worden ingezet om betekenisvolle tests te genereren wanneer de vereisten duidelijk zijn. Geautomatiseerd testen verhoogt het vertrouwen in de code en maakt toekomstige wijzigingen veiliger. Duidelijke prompts hielpen de AI zich te richten op realistische scenario’s in plaats van alleen het happy path. Tijdens het testen traden enkele fouten op omdat de AI het gebruik van het intervention/image-package voorstelde zonder rekening te houden met de exacte package-versie. De gegenereerde code gebruikte een oudere API terwijl de geïnstalleerde package een nieuwere versie had. Dit benadrukte dat AI moeite kan hebben met zeer recente package-wijzigingen, waardoor het belangrijk blijft om versies te controleren en de officiële documentatie te raadplegen.
