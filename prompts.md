@@ -80,3 +80,24 @@ These changes improved usability while keeping the implementation simple and ali
 **Reflection:** This step showed how clear and well-scoped prompts help the AI produce useful and maintainable UI improvements.
 By focusing on reuse of existing layouts and simple enhancements, the AI-generated changes improved consistency and user experience without adding unnecessary complexity.
 It also demonstrated the importance of keeping UI logic clean and aligned with the existing project structure.
+
+## Prompt 5 – Create tests
+
+**AI Tool:** Claude  
+ **Goal:** Improve navigation consistency and user experience by integrating the uploads page into the main layout and enhancing the image upload interface.
+**Prompt Used:**
+Create automated tests for the image upload functionality covers:
+
+- Successful image upload
+- Validation failures
+- Authorization failures
+- Proper database record creation on success
+- Correct error responses on failure
+  Briefly explain what each test verifies
+
+**Result:** The AI generated tests that verify successful uploads, handle common failure cases, and confirm correct database behavior.
+These tests help ensure the upload feature is reliable and behaves as expected under different conditions.
+**Reflection:** This step showed how AI can be effectively used to generate meaningful tests when given clear requirements.
+Automated testing improves confidence in the code and makes future changes safer.
+Clear prompts helped the AI focus on real-world scenarios instead of only happy-path behavior.
+During testing, some errors appeared because the AI suggested using the intervention/image package without clearly matching the package version. The generated code used an older API while the installed package was a newer version. This highlighted that AI may struggle with very recent package changes, making it important to verify versions and review official documentation.
