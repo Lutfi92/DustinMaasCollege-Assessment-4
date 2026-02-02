@@ -7,7 +7,9 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 
@@ -513,5 +515,100 @@ class SecureImageUploadTest extends TestCase
 
         // Assert: Has validation errors
         $response->assertSessionHasErrors('image');
+    }
+
+    /**
+     * TEST 17: Image Upload Failure Handling (Catch Block)
+     *
+     * Verifies:
+     * - Exceptions during image processing are caught
+     * - Database transaction is rolled back
+     * - No upload record is created
+     * - Error message is returned to the user
+     */
+    public function test_image_upload_failure_is_handled_safely(): void
+    {
+        // Arrange
+        Storage::fake('private');
+
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        /**
+         * Create a file that:
+         * - Has an image mime type
+         * - But is NOT a real image
+         * This will pass validation but fail during processing
+         */
+        $file = UploadedFile::fake()->create(
+            'fake.jpg',
+            100,
+            'image/jpeg'
+        );
+
+        // Act
+        $response = $this->post(route('uploads.store'), [
+            'image' => $file,
+        ]);
+
+        // Assert
+        $response->assertRedirect();
+        $response->assertSessionHas('error');
+
+        // Ensure transaction rollback (no record created)
+        $this->assertDatabaseCount('uploads', 0);
+    }
+
+    /**
+     * TEST: Image deletion failure is handled gracefully
+     *
+     * Verifies:
+     * - Exceptions during file deletion are caught
+     * - Database record is not removed
+     * - User receives an error message
+     */
+    /**
+     * TEST: Image deletion failure is handled gracefully
+     *
+     * Verifies:
+     * - Exceptions during file deletion are caught
+     * - Database record is not removed
+     * - User receives an error message
+     */
+    public function test_image_delete_failure_triggers_catch_block(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $upload = Upload::create([
+            'user_id'       => $user->id,
+            'uuid'          => (string) Str::uuid(),
+            'file_path'     => 'uploads/test.jpg',
+            'original_name' => 'test.jpg',
+            'mime_type'     => 'image/jpeg',
+            'file_size'     => 1234,
+        ]);
+
+        // Replace service with failing implementation
+        $this->app->instance(
+            \App\Services\ImageProcessingService::class,
+            new class extends \App\Services\ImageProcessingService {
+                public function delete(string $path): bool
+                {
+                    throw new \RuntimeException('Simulated deletion failure');
+                }
+            }
+        );
+
+        $response = $this->delete(route('uploads.destroy', $upload->uuid));
+
+        // Assert catch block behavior
+        $response->assertRedirect();
+        $response->assertSessionHas('error', 'Failed to delete image. Please try again.');
+
+        // Ensure DB record still exists
+        $this->assertDatabaseHas('uploads', [
+            'id' => $upload->id,
+        ]);
     }
 }
