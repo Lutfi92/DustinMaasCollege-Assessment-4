@@ -198,6 +198,14 @@
                                 </div>
                             @endforeach
                         </div>
+                        {{-- Pagination --}}
+                        @if ($uploads->hasPages())
+                            <div class="mt-8 flex justify-center">
+                                <div class="px-4">
+                                    {{ $uploads->links() }}
+                                </div>
+                            </div>
+                        @endif
                     @else
                         <div class="text-center py-8">
                             <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

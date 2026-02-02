@@ -27,7 +27,7 @@ class UploadController extends Controller
         $uploads = auth()->user()
             ->uploads()
             ->latest()
-            ->get();
+            ->paginate(15);
 
         return view('uploads.index', compact('uploads'));
     }
