@@ -14,10 +14,16 @@ return new class extends Migration
         Schema::create('uploads', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('file_path');
+            $table->uuid('uuid')->unique(); // Non-enumerable identifier for routes
+            $table->string('file_path'); // Private storage path
             $table->string('original_name');
-            $table->integer('file_size'); // in bytes
+            $table->string('mime_type'); // Verified MIME type
+            $table->integer('file_size'); // Size in bytes
             $table->timestamps();
+
+            // Performance indexes
+            $table->index(['user_id', 'created_at']);
+            $table->index('uuid');
         });
     }
 
