@@ -59,8 +59,8 @@
                             <label for="image" class="block text-sm font-medium text-gray-700 mb-2">
                                 Select Image
                             </label>
-                            <div class="flex items-center justify-center w-full">
-                                <label for="image" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors duration-200">
+                            <div id="image-drop" class="flex items-center justify-center w-full">
+                                <label for="image" id="label-image-drop" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors duration-200">
                                     <div class="flex flex-col items-center justify-center pt-5 pb-6">
                                         <svg class="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
@@ -337,8 +337,9 @@
         });
         
         // Drag and drop enhancement
-        const dropZone = document.querySelector('label[for="image"]');
-        
+        const dropZone = document.getElementById('image-drop');    
+        const label = document.getElementById('label-image-drop');
+
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             dropZone.addEventListener(eventName, preventDefaults, false);
         });
@@ -350,13 +351,13 @@
         
         ['dragenter', 'dragover'].forEach(eventName => {
             dropZone.addEventListener(eventName, () => {
-                dropZone.classList.add('border-blue-500', 'bg-blue-50');
+                label.classList.add('!border-blue-500', '!bg-blue-50');
             }, false);
         });
         
         ['dragleave', 'drop'].forEach(eventName => {
             dropZone.addEventListener(eventName, () => {
-                dropZone.classList.remove('border-blue-500', 'bg-blue-50');
+                label.classList.remove('!border-blue-500', '!bg-blue-50');
             }, false);
         });
         
