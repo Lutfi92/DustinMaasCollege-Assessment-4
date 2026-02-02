@@ -6,6 +6,7 @@ use App\Http\Requests\ImageUploadRequest;
 use App\Models\Upload;
 use App\Services\ImageProcessingService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -36,27 +37,44 @@ class UploadController extends Controller
      */
     public function store(ImageUploadRequest $request): RedirectResponse
     {
+        $user_id = auth()->id(); // ✅ Get once
         try {
+            DB::beginTransaction();
+
+            $uploadData = $this->imageProcessingService->processAndStore(
+                $request->file('image'),
+                $user_id
+            );
+
             // SECURITY: Process and store with all security measures
             $imageData = $this->imageProcessingService->processAndStore(
                 $request->file('image'),
-                auth()->id()
+                $user_id
             );
 
             // Save to database
-            auth()->user()->uploads()->create($imageData);
+            auth()->user()->uploads()->create($uploadData->toArray());
+
+            DB::commit();
 
             Log::info('Image uploaded successfully', [
-                'user_id' => auth()->id(),
-                'uuid' => $imageData['uuid']
+                'user_id' => $user_id,
+                'uuid' => $imageData->uuid
             ]);
 
             return redirect()
                 ->route('uploads.index')
                 ->with('success', 'Image uploaded successfully!');
         } catch (\Exception $e) {
+            DB::rollBack();
+
+            // Clean up file if DB insert failed
+            if (isset($imageData['file_path'])) {
+                $this->imageProcessingService->delete($imageData->filePath);
+            }
+
             Log::error('Image upload failed', [
-                'user_id' => auth()->id(),
+                'user_id' => $user_id,
                 'error' => $e->getMessage()
             ]);
 
@@ -76,14 +94,7 @@ class UploadController extends Controller
      */
     public function show(Upload $upload): Response
     {
-        // SECURITY: Authorization check - prevents IDOR attacks
-        Gate::authorize('view', $upload);
-
-        // Get file content from private storage
-        $fileContent = $this->imageProcessingService->getFile($upload->file_path);
-        if (!$fileContent) {
-            abort(404, 'File not found');
-        }
+        $fileContent = $this->getVerifiedFile($upload, 'view');
 
         // SECURITY: Return with proper headers
         return response($fileContent)
@@ -104,7 +115,6 @@ class UploadController extends Controller
         try {
             // Delete the file from storage
             $this->imageProcessingService->delete($upload->file_path);
-
             // delete the database record (audit trail)
             $upload->delete();
 
@@ -134,14 +144,8 @@ class UploadController extends Controller
      */
     public function download(Upload $upload): Response
     {
-        // SECURITY: Authorization check
-        Gate::authorize('download', $upload);
 
-        $fileContent = $this->imageProcessingService->getFile($upload->file_path);
-
-        if (!$fileContent) {
-            abort(404, 'File not found');
-        }
+        $fileContent = $this->getVerifiedFile($upload, 'download');
 
         Log::info('File downloaded', [
             'upload_id' => $upload->id,
@@ -153,5 +157,18 @@ class UploadController extends Controller
             ->header('Content-Type', $upload->mime_type)
             ->header('Content-Disposition', 'attachment; filename="' . addslashes($upload->original_name) . '"')
             ->header('X-Content-Type-Options', 'nosniff');
+    }
+
+    private function getVerifiedFile(Upload $upload, string $action)
+    {
+        // SECURITY: Authorization check
+        Gate::authorize($action, $upload);
+
+        $fileContent = $this->imageProcessingService->getFile($upload->file_path);
+
+        if (!$fileContent) {
+            abort(404, 'File not found');
+        }
+        return $fileContent;
     }
 }

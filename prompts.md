@@ -24,7 +24,7 @@ Requirements:
   **Result:** The AI generated a functional upload system including controller, form request, service class, migration, model, and Blade view in addition to install the important packages like intervention/image for edit and process images.
   **Reflection:** The initial output was functional but lacked strict authorization policy.
 
-## Prompt 2 – Laravel Best Practices Review
+## Prompt 2 – Laravel Security Review
 
 **AI Tool:** Claude  
 **Goal:**  
@@ -36,10 +36,30 @@ Design and Explain a secure solution that:
 - Prevents direct public access to uploaded files (no public URLs)
 - Stores uploaded files in a private, non-public directory
 - Uses Laravel best practices (policies, authorization, storage disks, controllers)
-- Protects against common vulnerabilities such as:
-- IDOR (Insecure Direct Object References)
-- Unauthorized file access
-- MIME type spoofing
-- Path traversal
-  **Result:** AI provides high level of security by providing UUID-based routes, Laravel policies on every action
-  , Private Storage, MIME Validation, Path validation checks.
+- Protects against common vulnerabilities
+  **Result:** AI provides high level of security by providing UUID-based routes, Laravel policies on every action,  
+   , Private Storage, MIME Validation, Path validation checks.
+  **Reflection:** Security-related prompts were especially effective when they were specific. File uploads are a common risk area where AI output must be treated cautiously.
+
+## Prompt 3 – Laravel Best Practices Review
+
+**AI Tool:** Claude  
+ **Goal:** Check whether the generated Laravel code follows common best practices and highlight areas for improvement.
+**Prompt Used:** review the generated Laravel code and check if it follows common Laravel best practices.
+Focus on:
+
+- Code structure and readability
+- Database queries (possible N+1 issues or unnecessary queries)
+- Simple performance or caching considerations
+  Explain why an improvement would be beneficial
+
+List any potential issues or improvements you notice and briefly explain why they matter
+
+**Result:** DI used AI to enhance the previously generated Laravel code, mainly focusing on performance, data integrity, and code quality.
+High-priority improvements focused on performance and reliability, such as adding caching for file responses, wrapping file uploads in database transactions.
+Medium-priority improvements improved maintainability by reducing code duplication, moving hardcoded values to configuration files, and simplifying storage checks.
+Low-priority improvements focused on readability and structure, including cleaner authorization handling, improved error handling, and small model-level enhancements.
+After refactoring, the upload listing page became significantly faster and the overall codebase more structured and maintainable, while all existing security measures remained intact.
+**Reflection:** This phase demonstrated how much impact well-structured prompts can have on the quality of AI-generated code. By refining the prompt and clearly defining the goals, the AI was able to improve performance, structure, and maintainability without manual code changes.
+The process showed that AI can effectively handle optimization and refactoring tasks when given sufficient context and clear instructions. At the same time, reviewing the generated output remains important to understand the changes made and to ensure they align with Laravel best practices.
+Overall, this phase reinforced that prompt quality directly influences AI output, and that AI can be a powerful tool for improving existing code when used in a controlled and well-defined way.

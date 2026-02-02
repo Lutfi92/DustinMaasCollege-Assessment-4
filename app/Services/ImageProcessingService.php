@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\DTO\UploadData;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
@@ -14,8 +15,13 @@ use Intervention\Image\ImageManager;
 class ImageProcessingService
 
 {
-    protected int $maxWidth = 1200;
-    protected string $disk = 'local'; // Private storage disk
+    protected int $maxWidth;
+    protected string $disk;
+    public function __construct()
+    {
+        $this->maxWidth = config('uploads.max_width');
+        $this->disk = config('uploads.storage_disk');
+    }
 
     /**
      * Process and securely store the uploaded image.
@@ -26,7 +32,7 @@ class ImageProcessingService
      * - Organizes by user ID
      * - Stores in private disk
      */
-    public function processAndStore(UploadedFile $file, int $userId): array
+    public function processAndStore(UploadedFile $file, int $userId): UploadData // ← Generic array
     {
         // Generate secure filename using UUID
         $uuid = (string) Str::uuid();
@@ -54,13 +60,13 @@ class ImageProcessingService
         // Get actual file size after processing
         $fileSize = Storage::disk($this->disk)->size($filename);
 
-        return [
-            'uuid' => $uuid,
-            'file_path' => $filename,
-            'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $file->getMimeType(),
-            'file_size' => $fileSize,
-        ];
+        return new UploadData(
+            uuid: $uuid,
+            filePath: $filename,
+            originalName: $file->getClientOriginalName(),
+            mimeType: $file->getMimeType(),
+            fileSize: $fileSize,
+        );
     }
 
     /**
@@ -69,11 +75,13 @@ class ImageProcessingService
     public function getFile(string $path): ?string
     {
 
-        if (Storage::disk($this->disk)->exists($path)) {
+        // Try-Catch Pattern
+        try {
             return Storage::disk($this->disk)->get($path);
+        } catch (\Exception $e) {
+            Log::warning('File not found', ['path' => $path]);
+            return null;
         }
-
-        return null;
     }
 
     /**

@@ -21,12 +21,15 @@ class ImageUploadRequest extends FormRequest
      */
     public function rules(): array
     {
+        $maxSize = config('uploads.max_file_size');
+        $mimes = implode(',', config('uploads.allowed_extensions'));
+
         return [
             'image' => [
                 'required',
                 'image',
-                'mimes:jpg,jpeg,png',
-                'max:2048', // 2MB in kilobytes
+                "mimes:{$mimes}",
+                "max:{$maxSize}",
             ],
         ];
     }
