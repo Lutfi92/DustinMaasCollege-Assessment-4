@@ -40,21 +40,26 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store'])
 
 Route::middleware(['auth'])->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
     Route::get('/uploads', [UploadController::class, 'index'])
         ->name('uploads.index');
 
     // Upload new image
     Route::post('/uploads', [UploadController::class, 'store'])
-        ->name('uploads.store');
+        ->name('uploads.store')
+        ->middleware('throttle:20,1');
 
     // SECURITY: Serve image through controller (no direct URL access)
     // Uses UUID, not ID - prevents enumeration
     Route::get('/uploads/{upload}', [UploadController::class, 'show'])
-        ->name('uploads.show');
+        ->name('uploads.show')
+        ->middleware('throttle:30,1');
 
     // Download image
     Route::get('/uploads/{upload}/download', [UploadController::class, 'download'])
-        ->name('uploads.download');
+        ->name('uploads.download')
+        ->middleware('throttle:30,1');
+
 
     // Delete image
     Route::delete('/uploads/{upload}', [UploadController::class, 'destroy'])
