@@ -63,3 +63,20 @@ After refactoring, the upload listing page became significantly faster and the o
 **Reflection:** This phase demonstrated how much impact well-structured prompts can have on the quality of AI-generated code. By refining the prompt and clearly defining the goals, the AI was able to improve performance, structure, and maintainability without manual code changes.
 The process showed that AI can effectively handle optimization and refactoring tasks when given sufficient context and clear instructions. At the same time, reviewing the generated output remains important to understand the changes made and to ensure they align with Laravel best practices.
 Overall, this phase reinforced that prompt quality directly influences AI output, and that AI can be a powerful tool for improving existing code when used in a controlled and well-defined way.
+
+## Prompt 4 – Enhance UI
+
+**AI Tool:** Claude  
+ **Goal:** Improve navigation consistency and user experience by integrating the uploads page into the main layout and enhancing the image upload interface.
+**Prompt Used:**
+
+- Add a new Uploads link to the navigation section in resources/views/layouts/app.blade.php, The link should point to the route named "uploads.index".
+- Update resources/views/uploads/index.blade.php to extend and use the same layouts.app layout.
+- Improve the image upload user interface by adding a simple upload progress bar using JavaScript.
+
+**Result:** The AI updated the main layout to include a navigation link to the uploads page and refactored the uploads view to use the shared layout for consistent styling.
+The image upload form was enhanced with a progress bar, providing better feedback to users during file uploads.
+These changes improved usability while keeping the implementation simple and aligned with Laravel best practices.
+**Reflection:** This step showed how clear and well-scoped prompts help the AI produce useful and maintainable UI improvements.
+By focusing on reuse of existing layouts and simple enhancements, the AI-generated changes improved consistency and user experience without adding unnecessary complexity.
+It also demonstrated the importance of keeping UI logic clean and aligned with the existing project structure.
