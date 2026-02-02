@@ -100,7 +100,6 @@ class UploadController extends Controller
         return response($fileContent)
             ->header('Content-Type', $upload->mime_type)
             ->header('Content-Disposition', 'inline; filename="' . addslashes($upload->original_name) . '"')
-            ->header('Cache-Control', 'private, max-age=3600') // Private caching only
             ->header('X-Content-Type-Options', 'nosniff'); // Prevent MIME sniffing
     }
 
